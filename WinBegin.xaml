@@ -1,0 +1,103 @@
+﻿<Window x:Class="AppWpfLogin2P2C.WinBegin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AppWpfLogin2P2C"
+        mc:Ignorable="d"
+        Title="WinBegin" Icon="images/iconoNotas.png" Height="550" Width="400">
+    <Grid Margin="10">
+        <Grid.Background>
+            <ImageBrush ImageSource="images\fondoU.png"/>
+        </Grid.Background>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="ESTUDIANTES"
+               Grid.ColumnSpan="2"
+               FontSize="30"
+               FontWeight="Bold"
+               FontFamily="Gabriola"
+               HorizontalAlignment="Center"/>
+
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2">
+            <Label Content="Lista de Estudiantes:"
+                   FontSize="27"
+                   FontFamily="Gabriola"
+                   HorizontalAlignment="Left"
+                   FontWeight="Bold"/>
+
+            <ListBox x:Name="lstBEstudiantes"
+                     Height="210"
+                     ItemsSource="{Binding ListaEstudiantes}"
+                     SelectedItem="{Binding estudianteSel}"
+                     SelectionChanged="lstBEstudiantes_SelectionChanged">
+
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="{Binding Nombre}"/>
+                            <Label Content=" - "/>
+                            <Label Content="{Binding Codigo}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+
+            </ListBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2">
+            <Label Content="Nombre"
+                   FontSize="25"
+                   FontFamily="Gabriola"
+                   FontWeight="Bold"/>
+            <TextBox x:Name="txtNomEst"
+                     Text="{Binding estudianteSel.Nombre, Mode=TwoWay}"
+                     Height="40" 
+                     Margin="5"
+                     FontSize="20" 
+                     Background="SkyBlue"
+                     FontWeight="Bold"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Grid.Column="1">
+            <Label Content="Código"
+                   FontSize="25"
+                   FontFamily="Gabriola"
+                   FontWeight="Bold"/>
+            <TextBox x:Name="txtCodEst"
+                     Text="{Binding estudianteSel.Codigo, Mode=TwoWay}"
+                     Height="40" 
+                     Margin="5"
+                     FontSize="20" 
+                     Background="SkyBlue"
+                     FontWeight="Bold"/>
+        </StackPanel>
+
+        <Button x:Name="btnAgregar"
+                Grid.Row="3" Grid.Column="1"
+                Margin="20,5"
+                FontSize="15"
+                FontWeight="Bold"
+                Content="Agregar Estudiante"
+                Click="btnAgregar_Click"/>
+
+        <Button x:Name="btnBorrar"
+                Grid.Row="3"
+                Margin="20,5"
+                FontSize="15"
+                FontWeight="Bold"
+                Content="Borrar Estudiante"
+                Click="btnBorrar_Click"/>
+    </Grid>
+</Window>
